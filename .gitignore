@@ -1,0 +1,24 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+build/
+coverage/
+.turbo/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+firebase-service-account*.json
+
+# Logs & OS
+logs/
+*.log
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

@@ -1,0 +1,39 @@
+{
+  "name": "softmart-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "SoftMart — B2B SaaS Marketplace for Indian Manufacturing Companies by Datainseek Technologies Pvt. Ltd.",
+  "packageManager": "pnpm@10.6.5",
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "rollup": "npm:@rollup/wasm-node@^4.30.0"
+    }
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @softmart/contracts --filter @softmart/api --filter @softmart/web dev",
+    "dev:api": "pnpm --filter @softmart/api dev",
+    "dev:web": "pnpm --filter @softmart/web dev",
+    "build": "pnpm --filter @softmart/contracts build && pnpm --filter @softmart/api build && pnpm --filter @softmart/web build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "test": "pnpm -r test",
+    "db:up": "docker-compose up -d postgres",
+    "db:down": "docker-compose down",
+    "db:generate": "pnpm --filter @softmart/api prisma:generate",
+    "db:migrate": "pnpm --filter @softmart/api prisma:migrate",
+    "db:migrate:deploy": "pnpm --filter @softmart/api prisma:migrate:deploy",
+    "db:seed": "pnpm --filter @softmart/api prisma:seed",
+    "format": "prettier --write \"**/*.{ts,tsx,md,json,yml,yaml}\""
+  },
+  "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^8.15.0",
+    "@typescript-eslint/parser": "^8.15.0",
+    "eslint": "^9.15.0",
+    "prettier": "^3.4.1",
+    "typescript": "^5.6.3"
+  }
+}

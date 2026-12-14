@@ -1,0 +1,55 @@
+name: SoftMart CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  verify:
+    name: Typecheck, Lint, Test & Build
+    runs-on: ubuntu-latest
+
+    env:
+      NODE_ENV: test
+      DATABASE_URL: postgresql://softmart:softmart_ci_password@localhost:5432/softmart_ci?schema=public
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile || pnpm install
+
+      - name: Build shared contracts
+        run: pnpm --filter @softmart/contracts build
+
+      - name: Validate Prisma schema & generate client
+        run: |
+          pnpm --filter @softmart/api prisma:validate
+          pnpm --filter @softmart/api prisma:generate
+
+      - name: Typecheck & lint all packages
+        run: pnpm typecheck
+
+      - name: Run unit & integration tests
+        run: |
+          pnpm --filter @softmart/contracts test
+          pnpm --filter @softmart/api test
+          pnpm --filter @softmart/api test:e2e
+          pnpm --filter @softmart/web test
+
+      - name: Build API and Web bundles
+        run: pnpm build
